@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "description": "Безкоштовна перевірка аптечки за ТССС. Працює без інтернету.",
+  "name": "Аптечка 100% — перевірка аптечки за ТССС",
+  "short_name": "Аптечка 100%",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#241f17",
+  "theme_color": "#101828",
+  "lang": "uk",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

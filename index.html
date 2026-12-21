@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>АПТЕЧКА 100%</title>
+<meta name="claude:search" content="A free pixel-art web app for checking a tactical first aid kit (IFAK) against TCCC guidelines, in Ukrainian and English. People count items, enter expiry dates, tag photos of items, read pill pack and counterfeit guidance, and place pouches on a rotatable 3D plate carrier. Works offline and stores nothing on a server.">
+<meta name="description" content="Безкоштовна перевірка аптечки за ТССС / NATO. Працює без інтернету, нічого не зберігає на серверах.">
+<meta name="theme-color" content="#101828">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home"><img class="px-icon" src="icons/icon-192.png" width="36" height="36" alt=""><span><span id="brand">АПТЕЧКА 100%</span><span id="tagline"></span></span></a>
+  <button id="langBtn" type="button" aria-label="Мова / Language">EN</button>
+</header>
+<main id="view"></main>
+<footer id="footer"></footer>
+<nav id="nav"></nav>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:20px">Увімкніть JavaScript. / Please enable JavaScript.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/gear-data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/app.js"></script>
+<script src="js/gear.js"></script>
+</body>
+</html>
