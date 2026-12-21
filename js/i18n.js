@@ -149,6 +149,7 @@ window.PAGES = {
 <li>Вагітність, діти: окремі правила, лише з медиком.</li>
 <li>Не поєднувати з аспірином, ібупрофеном, диклофенаком: вони посилюють кровотечу.</li>
 </ul>
+<div class="dialog">Якщо поранений не може приймати таблетки (шок, без свідомості, не може ковтати), антибіотик вводить <b>медик</b>: ертапенем 1 г внутрішньовенно або внутрішньом’язово. Це не частина індивідуального пілпаку.</div>
 <h3>Зберігання</h3>
 <div class="dialog">Таблетки зберігайте в <b>зіп-пакеті або тубусі</b>, щоб препарати не змінили властивості від вологи, світла та спеки. <b>Обов’язково напишіть на пакеті або тубусі</b> назви, дозування і <b>термін придатності</b> (найближчий з усіх препаратів). Вирізаючи таблетки з блістера, ви втрачаєте дату на упаковці.</div>
 <ul>
@@ -180,6 +181,7 @@ window.PAGES = {
 <li>Pregnancy, children: separate rules, only with a medic.</li>
 <li>Do not combine with aspirin, ibuprofen, diclofenac: they increase bleeding.</li>
 </ul>
+<div class="dialog">If the casualty cannot take tablets (shock, unconscious, unable to swallow), the antibiotic is given by a <b>medic</b>: ertapenem 1 g IV or IM. It is not part of the individual pill pack.</div>
 <h3>Storage</h3>
 <div class="dialog">Keep the tablets in a <b>zip bag or a tube</b> so moisture, light and heat do not change their properties. <b>Always write on the bag or tube</b> the names, doses and the <b>expiry date</b> (the earliest of all drugs). Cutting tablets out of the blister loses the printed date.</div>
 <ul>
