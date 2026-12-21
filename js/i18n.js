@@ -13,6 +13,7 @@ window.STR = {
   homeHello: { uk: 'Привіт! Я Док. Спочатку подивись кілька відео з тактичної медицини, а потім перевір, чи твоя аптечка готова на 100%.', en: 'Hi! I am Doc. First watch a few tactical medicine videos, then check whether your kit is 100% ready.' },
   homeVideos: { uk: '▶ Дивитися відео', en: '▶ Watch videos' },
   follow: { uk: 'Навчальні відео Дока і Малого', en: 'Training videos by Doc and Maly' },
+  supportText: { uk: 'Сайт безкоштовний і без реклами. Якщо він допоміг, підтримайте проєкт: це допомагає робити нові відео й розвивати сайт.', en: 'The site is free and ad-free. If it helped, support the project: it helps make new videos and develop the site.' },
   support: { uk: '♥ Підтримати проєкт', en: '♥ Support the project' },
   homeChoose: { uk: 'Обери, що перевіряємо', en: 'Choose what to check' },
   homeTq: { uk: 'У тебе точно 4 турнікети?', en: 'Are you sure you have 4 tourniquets?' },

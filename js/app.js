@@ -157,6 +157,7 @@
       <div class="extras">${extras}</div>
       <h2>${t('result')}</h2>
       <div id="result"></div>
+      ${CONFIG.donateUrl ? `<div class="dialog support"><p>${t('supportText')}</p><a class="btn big" href="${CONFIG.donateUrl}" target="_blank" rel="noopener">${t('support')}</a></div>` : ''}
       <p class="small center">${t('savedLocal')}</p>
       <button class="btn ghost" id="resetKit">${t('resetKit')}</button>`;
   };

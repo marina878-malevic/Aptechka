@@ -12,8 +12,8 @@ window.CONFIG = {
     ['TikTok', 'https://www.tiktok.com/@pixel.dok.ua']
   ],
   // Посилання на донат (наприклад, банка Monobank). Порожнє = кнопка прихована.
-  donateUrl: '',
-  version: '0.3'
+  donateUrl: 'https://send.monobank.ua/jar/9k2csrBKkq',
+  version: '0.4'
 };
 
 /* ---------- Позиції аптечки ---------- */
