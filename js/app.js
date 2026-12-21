@@ -109,7 +109,6 @@
         <a class="btn big" href="${CONFIG.videosUrl}" target="_blank" rel="noopener">${t('homeVideos')}</a>
         <div class="socials">${CONFIG.socials.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
         <button class="btn ghost big" type="button" onclick="document.getElementById('install').scrollIntoView({behavior:'smooth'})">${t('installBtn')}</button>
-        ${CONFIG.donateUrl ? `<a class="btn ghost big" href="${CONFIG.donateUrl}" target="_blank" rel="noopener">${t('support')}</a>` : ''}
         <div class="banner">${t('homeTq')}</div>
       </section>
       <h2>${t('homeChoose')}</h2>
@@ -157,7 +156,6 @@
       <div class="extras">${extras}</div>
       <h2>${t('result')}</h2>
       <div id="result"></div>
-      ${CONFIG.donateUrl ? `<div class="dialog support"><p>${t('supportText')}</p><a class="btn big" href="${CONFIG.donateUrl}" target="_blank" rel="noopener">${t('support')}</a></div>` : ''}
       <p class="small center">${t('savedLocal')}</p>
       <button class="btn ghost" id="resetKit">${t('resetKit')}</button>`;
   };
@@ -313,7 +311,8 @@
     $('#langBtn').textContent = S.lang === 'uk' ? 'EN' : 'UA';
     $('#nav').innerHTML = NAV.map(([k, s, ic]) => `<a href="#${k}" class="${k === v ? 'on' : ''}"><i>${ic}</i><span>${t(s)}</span></a>`).join('');
     $('#view').innerHTML = views[v](arg);
-    $('#footer').textContent = t('disclaimer') + ' · v' + CONFIG.version;
+    $('#footer').innerHTML = esc(t('disclaimer')) + ' · v' + CONFIG.version +
+      (CONFIG.donateUrl ? `<br><a class="donate" href="${CONFIG.donateUrl}" target="_blank" rel="noopener" title="${esc(t('supportText'))}">${t('support')}</a>` : '');
     if (v === 'check') bindCheck();
     if (v === 'photo') bindPhoto();
     if (v === 'gear') window.GEAR.bind();
