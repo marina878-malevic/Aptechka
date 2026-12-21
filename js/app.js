@@ -135,7 +135,7 @@
         <div class="dialog speaker"><div class="who">${icon('soldier', 40)}<small>ДОК</small></div><p>${t('homeHello')}</p></div>
         <a class="btn big" href="${CONFIG.videosUrl}" target="_blank" rel="noopener">${t('homeVideos')}</a>
         <div class="socials">${CONFIG.socials.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
-        ${standalone ? '' : `<button class="btn ghost big" type="button" data-install>${t('installBtn')}</button>`}
+        ${standalone || isIOS ? '' : `<button class="btn ghost big" type="button" data-install>${t('installBtn')}</button>`}
         <div class="banner">${t('homeTq')}</div>
       </section>
       <h2>${t('homeChoose')}</h2>
@@ -148,12 +148,12 @@
       </div>
       <h2>${t('homeRules')}</h2>
       <ol class="rules"><li>${t('rule1')}</li><li>${t('rule2')}</li><li>${t('rule3')}</li><li>${t('rule4')}</li><li>${t('rule5')}</li></ol>
-      <h2 id="install">${t('installTitle')}</h2>
+      ${isIOS ? '' : `<h2 id="install">${t('installTitle')}</h2>
       <div class="dialog install">
         ${standalone ? `<p>${t('installDone')}</p>` : `<button class="btn big" type="button" data-install>${t('installBtn')}</button>`}
         <p>${t('installFree')}</p>
-        <p>${t('installIos')}</p><p>${t('installAndroid')}</p><p>${t('installPc')}</p>
-      </div>`;
+        <p>${t('installAndroid')}</p><p>${t('installPc')}</p>
+      </div>`}`;
   };
 
   views.check = function (arg) {
