@@ -93,9 +93,8 @@
     const sh = document.getElementById('installSheet');
     let body;
     if (standalone) body = `<p>${t('installDone')}</p>`;
-    else if (inApp) body = `<p>${t('instInApp')}</p><p>${t(isIOS ? 'instInAppIos' : 'instInAppAndroid')}</p>
+    else if (inApp) body = `<p>${t('instInApp')}</p><p>${t('instInAppAndroid')}</p>
         <button class="btn" type="button" data-copy>${t('copyLink')}</button><p class="small" id="copied"></p>`;
-    else if (isIOS) body = `<ol class="steps"><li>${t('iosStep1')}</li><li>${t('iosStep2')}</li><li>${t('iosStep3')}</li></ol><p class="small">${t('iosNote')}</p>`;
     else if (isAndroid) body = `<ol class="steps"><li>${t('andStep1')}</li><li>${t('andStep2')}</li></ol>`;
     else body = `<p>${t('installPc')}</p>`;
     sh.innerHTML = `<div class="sheet-in"><h4>${t('installTitle')}</h4>${body}<p class="small">${t('installFree')}</p>
