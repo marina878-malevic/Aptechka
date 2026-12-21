@@ -175,6 +175,18 @@ window.ITEMS = {
     expires: false,
     hint: 'none'
   },
+  cards: {
+    icon: 'marker',
+    name: { uk: 'Картки пораненого ТССС', en: 'TCCC casualty cards' },
+    why: {
+      uk: 'Одна картка на кожного пораненого: час турнікета, допомога, препарати. Передається на евакуацію.',
+      en: 'One card per casualty: tourniquet time, care given, drugs. Goes with the casualty on evacuation.'
+    },
+    models: '',
+    fake: false,
+    expires: false,
+    hint: 'none'
+  },
   eyeshield: {
     icon: 'eye',
     name: { uk: 'Жорсткий щиток для ока', en: 'Rigid eye shield' },
@@ -245,6 +257,7 @@ window.PROFILES = {
       ['marker', 1, 1, true],
       ['eyeshield', 1, 1, true],
       ['ducttape', 1, 1, true],
+      ['tape', 1, 1, true],
       ['pillpack', 0, 1, false]
     ]
   },
@@ -288,24 +301,26 @@ window.PROFILES = {
   medic: {
     icon: 'medic',
     name: { uk: 'Рюкзак/сумка медика підрозділу', en: 'Unit medic bag' },
-    desc: { uk: 'Бойові медики, CLS. Додатково до власного IFAK.', en: 'Combat medics, CLS. In addition to your own IFAK.' },
+    desc: { uk: 'Бойові медики, CLS. Мінімум на 6 бійців. Окремо від власного IFAK.', en: 'Combat medics, CLS. Minimum for 6 soldiers. Separate from your own IFAK.' },
     items: [
-      ['tourniquet', 4, 6, true],
-      ['hemostatic', 3, 5, true],
-      ['pressure', 6, 8, true],
-      ['gauze', 4, 6, true],
-      ['chestseal', 4, 6, true],
-      ['npa', 2, 3, true],
-      ['needle', 2, 2, false],
-      ['gloves', 5, 10, true],
+      ['tourniquet', 6, 12, true],
+      ['hemostatic', 6, 8, true],
+      ['pressure', 6, 12, true],
+      ['gauze', 12, 18, true],
+      ['chestseal', 6, 12, true],
+      ['npa', 3, 6, true],
+      ['needle', 2, 4, false],
+      ['gloves', 12, 20, true],
       ['shears', 1, 2, true],
-      ['blanket', 2, 3, true],
-      ['marker', 2, 2, true],
-      ['splint', 2, 2, true],
-      ['pelvic', 1, 1, true],
-      ['eyeshield', 2, 2, false],
-      ['tape', 2, 2, true],
-      ['pillpack', 0, 4, false]
+      ['blanket', 6, 12, true],
+      ['marker', 2, 3, true],
+      ['cards', 6, 12, true],
+      ['splint', 3, 6, true],
+      ['pelvic', 1, 2, true],
+      ['eyeshield', 3, 6, true],
+      ['ducttape', 1, 2, true],
+      ['tape', 2, 3, true],
+      ['pillpack', 0, 6, false]
     ]
   }
 };
