@@ -131,7 +131,7 @@ window.PAGES = {
 <ul>
 <li><b>Парацетамол</b> 1000 мг (2 таблетки по 500 мг): знеболення, не впливає на зсідання крові.</li>
 <li><b>Мелоксикам</b> 15 мг, 1 таблетка: знеболення і протизапальна дія. Єдиний протизапальний засіб, який ТССС допускає, бо він майже не впливає на тромбоцити.</li>
-<li><b>Антибіотик</b> 1 г: при будь-якому відкритому бойовому пораненні.</li>
+<li><b>Моксифлоксацин</b> 400 мг, 1 таблетка: антибіотик при будь-якому відкритому бойовому пораненні. Не перевищувати 400 мг на добу.</li>
 </ul>
 <h3>Коли приймати</h3>
 <ul>
@@ -162,7 +162,7 @@ window.PAGES = {
 <ul>
 <li><b>Acetaminophen (paracetamol)</b> 1000 mg (2 tablets of 500 mg): pain relief, no effect on clotting.</li>
 <li><b>Meloxicam</b> 15 mg, 1 tablet: pain and anti-inflammatory. The only anti-inflammatory TCCC allows, as it barely affects platelets.</li>
-<li><b>Antibiotic</b> 1 g: for any open combat wound.</li>
+<li><b>Moxifloxacin</b> 400 mg, 1 tablet: antibiotic for any open combat wound. Do not exceed 400 mg per day.</li>
 </ul>
 <h3>When to take it</h3>
 <ul>
