@@ -60,7 +60,7 @@
     const k = kit(p);
     let need = 0, got = 0;
     const out = { missing: [], replace: [], add: [], remove: [] };
-    prof.items.forEach(([key, min, rec, req]) => {
+    prof.items.forEach(([key, min, rec, req, max]) => {
       const it = ITEMS[key], r = k.items[key] || {};
       const n = r.n || 0;
       const st = it.expires ? expStatus(r) : 'ok';
@@ -69,6 +69,7 @@
       if (n > 0 && st === 'expired') out.replace.push(`${L(it.name)}: ${t('expired')}`);
       else if (n > 0 && st === 'soon') out.replace.push(`${L(it.name)}: ${t('expSoon')}`);
       else if (n > 0 && it.expires && st === 'none') out.replace.push(`${L(it.name)}: ${t('noDate')}`);
+      if (max && n > max) out.remove.push(`${L(it.name)}: ${t('tooMany')} ${max} ${t('pcs')}`);
       if (valid < min) out.missing.push(`${L(it.name)}: ${t('needMore')} ${min - valid} ${t('pcs')}`);
       else if (valid < rec) out.add.push(`${L(it.name)}: ${t('better')} ${rec} ${t('pcs')}${key === 'tourniquet' ? ' (' + t('tqNote4') + ')' : ''}`);
     });
@@ -134,9 +135,9 @@
     const prof = PROFILES[S.profile];
     const k = kit();
     const tabs = Object.keys(PROFILES).map(p => `<a class="ptab ${p === S.profile ? 'on' : ''}" href="#check/${p}" title="${esc(L(PROFILES[p].name))}">${icon(PROFILES[p].icon, 32)}</a>`).join('');
-    const cards = prof.items.map(([key, min, rec, req]) => {
+    const cards = prof.items.map(([key, min, rec, req, max]) => {
       const it = ITEMS[key], r = k.items[key] || {};
-      const qty = req && min > 0 ? `${t('min')} ${min} · ${t('rec')} ${rec}` : `${t('optional')}${rec ? ' · ' + t('rec') + ' ' + rec : ''}`;
+      const qty = (req && min > 0 ? (min === rec ? `${min} ${t('pcs')}` : `${t('min')} ${min} · ${t('rec')} ${rec}`) : `${t('optional')}${rec ? ' · ' + t('rec') + ' ' + rec : ''}`) + (max ? ` · ${t('max')} ${max}` : '');
       return `<div class="item" data-key="${key}">
         <div class="item-head">${icon(it.icon, 44)}<div class="item-title"><b>${esc(L(it.name))}</b><span class="qty">${qty}</span></div>
           <div class="stepper"><button data-step="-1" aria-label="-">−</button><output>${r.n || 0}</output><button data-step="1" aria-label="+">+</button></div></div>

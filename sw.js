@@ -1,5 +1,5 @@
 /* Офлайн-режим: усі файли кешуються на пристрої. Нічого не надсилається. */
-const CACHE = 'ifak100-v5';
+const CACHE = 'ifak100-v6';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'fonts/PressStart2P.ttf',
   'js/data.js', 'js/gear-data.js', 'js/i18n.js', 'js/icons.js', 'js/app.js', 'js/gear.js',
   'icons/icon-192.png', 'icons/icon-512.png'];

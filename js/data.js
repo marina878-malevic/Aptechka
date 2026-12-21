@@ -119,8 +119,8 @@ window.ITEMS = {
     icon: 'blanket',
     name: { uk: 'Термоковдра / набір від гіпотермії', en: 'Rescue blanket / hypothermia kit' },
     why: {
-      uk: 'Поранений із кровотечею швидко замерзає, а холод погіршує зсідання крові. Навіть влітку.',
-      en: 'A bleeding casualty gets cold fast, and cold worsens clotting. Even in summer.'
+      uk: 'Поранений із кровотечею швидко замерзає, а холод погіршує зсідання крові. Навіть влітку. Взимку краще мати 2.',
+      en: 'A bleeding casualty gets cold fast, and cold worsens clotting. Even in summer. In winter 2 are better.'
     },
     models: 'HPMK, Ready-Heat, Blizzard',
     fake: false,
@@ -157,6 +157,18 @@ window.ITEMS = {
     why: {
       uk: 'Закріпити пов’язку, повітровід, записку.',
       en: 'Secures dressings, the airway, notes.'
+    },
+    models: '',
+    fake: false,
+    expires: false,
+    hint: 'none'
+  },
+  ducttape: {
+    icon: 'tape',
+    name: { uk: 'Армований скотч', en: 'Duct tape' },
+    why: {
+      uk: 'Закріпити пов’язку, шину, оклюзійну наліпку, записати час. Щоб не займав місце, намотайте кілька обертів на маркер або ножиці.',
+      en: 'Secures dressings, splints, chest seals, lets you write the time. To save space, wrap a few turns around the marker or shears.'
     },
     models: '',
     fake: false,
@@ -214,7 +226,7 @@ window.ITEMS = {
 };
 
 /* ---------- Профілі аптечок ---------- */
-/* [ключ позиції, мінімум, рекомендовано, обов'язкова?] */
+/* [ключ позиції, мінімум, рекомендовано, обов'язкова?, максимум (необов'язково)] */
 window.PROFILES = {
   ifak: {
     icon: 'soldier',
@@ -223,18 +235,17 @@ window.PROFILES = {
     items: [
       ['tourniquet', 2, 4, true],
       ['hemostatic', 1, 2, true],
-      ['pressure', 2, 3, true],
-      ['gauze', 1, 2, true],
+      ['pressure', 1, 2, true, 2],
+      ['gauze', 2, 3, true],
       ['chestseal', 2, 2, true],
       ['npa', 1, 1, true],
       ['gloves', 1, 2, true],
       ['shears', 1, 1, true],
-      ['blanket', 1, 1, true],
+      ['blanket', 1, 2, true],
       ['marker', 1, 1, true],
-      ['pillpack', 0, 1, false],
-      ['tape', 0, 1, false],
-      ['eyeshield', 0, 1, false],
-      ['needle', 0, 1, false]
+      ['eyeshield', 1, 1, true],
+      ['ducttape', 1, 1, true],
+      ['pillpack', 0, 1, false]
     ]
   },
   civil: {

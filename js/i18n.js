@@ -37,6 +37,8 @@ window.STR = {
   have: { uk: 'Є', en: 'Have' },
   min: { uk: 'мін.', en: 'min' },
   rec: { uk: 'рек.', en: 'rec.' },
+  max: { uk: 'макс.', en: 'max' },
+  tooMany: { uk: 'забагато, максимум', en: 'too many, maximum' },
   optional: { uk: 'за бажанням', en: 'optional' },
   expiry: { uk: 'Найближча дата придатності', en: 'Earliest expiry date' },
   month: { uk: 'Місяць', en: 'Month' },
