@@ -227,8 +227,8 @@ window.ITEMS = {
     icon: 'pelvic',
     name: { uk: 'Тазовий пояс', en: 'Pelvic binder' },
     why: {
-      uk: 'При підозрі на перелом тазу (вибух, падіння, ДТП).',
-      en: 'For a suspected pelvic fracture (blast, fall, crash).'
+      uk: 'При підозрі на перелом тазу (вибух, падіння, ДТП), а також при високій ампутації ноги.',
+      en: 'For a suspected pelvic fracture (blast, fall, crash), and for a high leg amputation.'
     },
     models: 'SAM Pelvic Sling II, T-POD',
     fake: true,
