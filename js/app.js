@@ -82,16 +82,43 @@
   /* ---------- встановлення (PWA) ---------- */
   let deferredPrompt = null;
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  window.addEventListener('beforeinstallprompt', e => {
-    e.preventDefault(); deferredPrompt = e;
-    const b = document.getElementById('installBtn'); if (b) b.hidden = false;
-  });
-  window.addEventListener('appinstalled', () => { deferredPrompt = null; const b = document.getElementById('installBtn'); if (b) b.hidden = true; });
+  const UA = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const inApp = /Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview|Telegram|Line\/|Viber/i.test(UA);
+  const isAndroid = /Android/i.test(UA);
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+  window.addEventListener('appinstalled', () => { deferredPrompt = null; });
+
+  function installSheet() {
+    const sh = document.getElementById('installSheet');
+    let body;
+    if (standalone) body = `<p>${t('installDone')}</p>`;
+    else if (inApp) body = `<p>${t('instInApp')}</p><p>${t(isIOS ? 'instInAppIos' : 'instInAppAndroid')}</p>
+        <button class="btn" type="button" data-copy>${t('copyLink')}</button><p class="small" id="copied"></p>`;
+    else if (isIOS) body = `<ol class="steps"><li>${t('iosStep1')}</li><li>${t('iosStep2')}</li><li>${t('iosStep3')}</li></ol><p class="small">${t('iosNote')}</p>`;
+    else if (isAndroid) body = `<ol class="steps"><li>${t('andStep1')}</li><li>${t('andStep2')}</li></ol>`;
+    else body = `<p>${t('installPc')}</p>`;
+    sh.innerHTML = `<div class="sheet-in"><h4>${t('installTitle')}</h4>${body}<p class="small">${t('installFree')}</p>
+      <button class="btn ghost" type="button" data-close>${t('close')}</button></div>`;
+    sh.hidden = false;
+  }
   document.addEventListener('click', async e => {
-    if (!e.target.closest('#installBtn') || !deferredPrompt) return;
-    deferredPrompt.prompt();
-    try { await deferredPrompt.userChoice; } catch (x) {}
-    deferredPrompt = null; e.target.closest('#installBtn').hidden = true;
+    const sh = document.getElementById('installSheet');
+    if (sh && !sh.hidden && (e.target === sh || e.target.closest('#installSheet [data-close]'))) { sh.hidden = true; return; }
+    if (e.target.closest('#installSheet [data-copy]')) {
+      const url = location.href.split('#')[0];
+      try { await navigator.clipboard.writeText(url); document.getElementById('copied').textContent = t('copied'); }
+      catch (x) { document.getElementById('copied').textContent = url; }
+      return;
+    }
+    if (!e.target.closest('[data-install]')) return;
+    if (deferredPrompt && !isIOS && !inApp) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (x) {}
+      deferredPrompt = null;
+      return;
+    }
+    installSheet();
   });
 
   /* ---------- сторінки ---------- */
@@ -108,7 +135,7 @@
         <div class="dialog speaker"><div class="who">${icon('soldier', 40)}<small>ДОК</small></div><p>${t('homeHello')}</p></div>
         <a class="btn big" href="${CONFIG.videosUrl}" target="_blank" rel="noopener">${t('homeVideos')}</a>
         <div class="socials">${CONFIG.socials.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
-        <button class="btn ghost big" type="button" onclick="document.getElementById('install').scrollIntoView({behavior:'smooth'})">${t('installBtn')}</button>
+        ${standalone ? '' : `<button class="btn ghost big" type="button" data-install>${t('installBtn')}</button>`}
         <div class="banner">${t('homeTq')}</div>
       </section>
       <h2>${t('homeChoose')}</h2>
@@ -123,7 +150,7 @@
       <ol class="rules"><li>${t('rule1')}</li><li>${t('rule2')}</li><li>${t('rule3')}</li><li>${t('rule4')}</li><li>${t('rule5')}</li></ol>
       <h2 id="install">${t('installTitle')}</h2>
       <div class="dialog install">
-        ${standalone ? `<p>${t('installDone')}</p>` : `<button class="btn big" id="installBtn" ${deferredPrompt ? '' : 'hidden'}>${t('installBtn')}</button>`}
+        ${standalone ? `<p>${t('installDone')}</p>` : `<button class="btn big" type="button" data-install>${t('installBtn')}</button>`}
         <p>${t('installFree')}</p>
         <p>${t('installIos')}</p><p>${t('installAndroid')}</p><p>${t('installPc')}</p>
       </div>`;

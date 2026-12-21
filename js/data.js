@@ -13,7 +13,7 @@ window.CONFIG = {
   ],
   // Посилання на донат (наприклад, банка Monobank). Порожнє = кнопка прихована.
   donateUrl: 'https://send.monobank.ua/jar/9k2csrBKkq',
-  version: '0.4'
+  version: '0.5'
 };
 
 /* ---------- Позиції аптечки ---------- */
